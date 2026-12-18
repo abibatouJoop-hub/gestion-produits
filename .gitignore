@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.vsidx
+
+# .NET
+bin/
+obj/
+*.dll
+*.pdb
+
+# Logs Serilog
+logs/
+*.log
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Secrets locaux
+appsettings.Local.json
+.env
+secrets.json

@@ -1,0 +1,110 @@
+{
+	"realm": "gestion",
+	"enabled": true,
+	"sslRequired": "none",
+	"roles": {
+		"realm": [
+			{
+				"name": "admin",
+				"description": "Administrateur"
+			},
+			{
+				"name": "user",
+				"description": "Utilisateur standard"
+			}
+		]
+	},
+	"clients": [
+		{
+			"clientId": "gestion-api",
+			"name": "API Gestion Produits",
+			"enabled": true,
+			"bearerOnly": true,
+			"publicClient": false
+		},
+		{
+			"clientId": "gestion-web",
+			"name": "Application Angular",
+			"enabled": true,
+			"protocol": "openid-connect",
+			"publicClient": true,
+			"standardFlowEnabled": true,
+			"directAccessGrantsEnabled": false,
+			"redirectUris": [ "http://localhost:4200/*" ],
+			"webOrigins": [ "http://localhost:4200" ],
+			"attributes": {
+				"pkce.code.challenge.method": "S256",
+				"post.logout.redirect.uris": "http://localhost:4200/*"
+			},
+			"protocolMappers": [
+				{
+					"name": "gestion-api-audience",
+					"protocol": "openid-connect",
+					"protocolMapper": "oidc-audience-mapper",
+					"consentRequired": false,
+					"config": {
+						"included.client.audience": "gestion-api",
+						"id.token.claim": "false",
+						"access.token.claim": "true"
+					}
+				}
+			]
+		},
+		{
+			"clientId": "gestion-cli",
+			"name": "Client de test (PowerShell, Postman)",
+			"enabled": true,
+			"protocol": "openid-connect",
+			"publicClient": true,
+			"standardFlowEnabled": false,
+			"directAccessGrantsEnabled": true,
+			"protocolMappers": [
+				{
+					"name": "gestion-api-audience",
+					"protocol": "openid-connect",
+					"protocolMapper": "oidc-audience-mapper",
+					"consentRequired": false,
+					"config": {
+						"included.client.audience": "gestion-api",
+						"id.token.claim": "false",
+						"access.token.claim": "true"
+					}
+				}
+			]
+		}
+	],
+	"users": [
+		{
+			"username": "aby",
+			"enabled": true,
+			"emailVerified": true,
+			"email": "aby@example.com",
+			"firstName": "Aby",
+			"lastName": "Admin",
+			"credentials": [
+				{
+					"type": "password",
+					"value": "aby123",
+					"temporary": false
+				}
+			],
+			"realmRoles": [ "admin" ]
+		},
+		{
+			"username": "lala",
+			"enabled": true,
+			"emailVerified": true,
+			"email": "lala@example.com",
+			"firstName": "Lala",
+			"lastName": "User",
+			"credentials": [
+				{
+					"type": "password",
+					"value": "lala123",
+					"temporary": false
+				}
+			],
+			"realmRoles": [ "user" ]
+		}
+	]
+}

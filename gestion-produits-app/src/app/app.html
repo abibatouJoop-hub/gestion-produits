@@ -1,0 +1,8 @@
+<nav>
+  <a routerLink="/produits">Gestion des produits</a>
+  <span>Bonjour {{ auth.username() }}</span>
+  <button (click)="auth.logout()">Déconnexion</button>
+</nav>
+<main>
+  <router-outlet />
+</main>
