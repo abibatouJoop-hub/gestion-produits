@@ -55,7 +55,7 @@ dotnet ef database update
 dotnet run --launch-profile https
 
 # 4. Frontend (dans un autre terminal)
-cd <dossier-angular>
+cd <gestion-produits-app>
 npm install
 ng serve
 ```
@@ -69,10 +69,10 @@ ng serve
 
 ## Comptes de test
 
-| Utilisateur | Rôle | Mot de passe |
+| Utilisateur | Rôle |
 |---|---|---|
-| aby | admin | à compléter |
-| lala | user | à compléter |
+| aby | admin |
+| lala | user | 
 
 Ces comptes sont destinés au développement uniquement.
 
@@ -92,4 +92,4 @@ powershell -ExecutionPolicy Bypass -File .\verif.ps1
 
 ## Auteur
 
-Maby, Master 1 Web Development.
+Mame Aby Diop, Master1 Génie Logiciel.
